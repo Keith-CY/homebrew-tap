@@ -1,0 +1,25 @@
+name: update
+# Follows the latest release of amd-ai-bench: rewrites the formula's address and checksum.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  amd-ai-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          src="${GITHUB_REPOSITORY_OWNER}/amd-ai-bench"
+          tag=$(gh api "repos/$src/releases/latest" -q .tag_name)
+          case "$tag" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "Unexpected tag: $tag"; exit 1;; esac
+          url="https://github.com/$src/archive/refs/tags/$tag.tar.gz"
+          if grep -q "url \"$url\"" Formula/amd-ai-bench.rb; then echo "Already at $tag."; exit 0; fi
+          sha=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
+          sed -i -E "s|^  url \".*\"|  url \"$url\"|; s|^  sha256 \".*\"|  sha256 \"$sha\"|" Formula/amd-ai-bench.rb
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qam "amd-ai-bench ${tag#v}"
+          git push -q
