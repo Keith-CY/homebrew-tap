@@ -1,8 +1,8 @@
 class AmdAiBench < Formula
   desc "Local AI benchmark for AMD Radeon and Ryzen AI systems on Linux"
   homepage "https://arena.lapla.si/amd/"
-  url "https://github.com/Keith-CY/amd-ai-bench/archive/refs/tags/v0.3.7.tar.gz"
-  sha256 "5f5be272a0767dd25c575bda4bf7f58cee2b8dedb0f5dc2f01a5b243108315e5"
+  url "https://github.com/Keith-CY/amd-ai-bench/archive/refs/tags/v0.3.8.tar.gz"
+  sha256 "7a23bcebb8ef385c3b63a846c8023550732a861afe311214378135f0cc8ee335"
   license "MIT"
   head "https://github.com/Keith-CY/amd-ai-bench.git", branch: "main"
 
