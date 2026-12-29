@@ -1,8 +1,8 @@
 class AmdAiBench < Formula
   desc "Local AI benchmark for AMD Radeon and Ryzen AI systems on Linux"
   homepage "https://ezcook.de/amd-ai-bench/"
-  url "https://github.com/Keith-CY/amd-ai-bench/archive/refs/tags/v0.3.6.tar.gz"
-  sha256 "420a11ab9e3f4bfd00f3c5c88c88b76091c41bf6434c0bdaf0b2735241b5b189"
+  url "https://github.com/Keith-CY/amd-ai-bench/archive/refs/tags/v0.3.7.tar.gz"
+  sha256 "5f5be272a0767dd25c575bda4bf7f58cee2b8dedb0f5dc2f01a5b243108315e5"
   license "MIT"
   head "https://github.com/Keith-CY/amd-ai-bench.git", branch: "main"
 
